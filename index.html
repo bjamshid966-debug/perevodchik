@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤪 TARJIMON TAXLACHI — hamma so‘zni tarjima qiladi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a472a, #0e2a1f);
+            font-family: 'Comic Neue', 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 900px;
+            width: 100%;
+            background: #fffef7;
+            border-radius: 80px 30px 80px 30px;
+            box-shadow: 25px 25px 0 #f4a261, 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .header {
+            background: #ffb347;
+            padding: 20px 30px 15px;
+            text-align: center;
+            border-bottom: 6px dashed #fff2c0;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #2d1b0c;
+            text-shadow: 4px 4px 0 #ffe0a3;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            background: #2d1b0c;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 60px;
+            color: #ffdd99;
+            margin-top: 8px;
+        }
+
+        .main {
+            padding: 30px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        input {
+            flex: 4;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            border: 3px solid #f4a261;
+            border-radius: 60px;
+            outline: none;
+            background: #fffaf0;
+            font-family: monospace;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        button {
+            flex: 1;
+            background: #f4a261;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: 0.1s linear;
+            box-shadow: 0 6px 0 #aa6f3c;
+            transform: translateY(-2px);
+            font-family: inherit;
+        }
+
+        button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #aa6f3c;
+        }
+
+        .random-btn {
+            background: #6c9ebf;
+            box-shadow: 0 6px 0 #3a5e7a;
+            color: white;
+        }
+
+        .result-box {
+            background: #f2e8d5;
+            border-radius: 50px;
+            padding: 20px;
+            margin-top: 10px;
+            border: 2px solid #ffc489;
+        }
+
+        .original-word {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: inset 0 0 0 2px #ffb86b, 0 5px 10px rgba(0,0,0,0.05);
+            word-break: break-word;
+        }
+
+        .trans-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .trans-item {
+            background: white;
+            border-radius: 30px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-left: 12px solid;
+            transition: 0.1s;
+        }
+
+        .lang {
+            font-weight: bold;
+            min-width: 110px;
+            font-size: 1rem;
+            background: #ffeecc;
+            padding: 5px 12px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .trans-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            word-break: break-word;
+            flex: 1;
+            font-family: 'Courier New', monospace;
+        }
+
+        .trans-note {
+            font-size: 0.7rem;
+            color: #8b7a62;
+            width: 100%;
+            margin-top: 4px;
+            padding-left: 10px;
+            border-top: 1px dashed #e2d4bd;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 15px;
+            background: #ffecb3;
+            color: #7a5a3a;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="header">
+        <h1>🌍 TARJIMON TAXLACHI</h1>
+        <p>✍️ HAR QANDAY SO‘ZNI 5 TILGA TARJIMA QILADI (eng oson → eng qiyin)</p>
+    </div>
+    <div class="main">
+        <div class="input-area">
+            <input type="text" id="wordInput" placeholder="Masalan: salom, non, sevgi, kompyuter, dastur, anyonghaseyo, qalampir..." autocomplete="off">
+            <button id="translateBtn">🌐 TARJIMA QIL</button>
+            <button id="randomBtn" class="random-btn">🎲 TASODIFIY SO‘Z</button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div class="original-word" id="originalWord">✨ so‘z yozing ✨</div>
+            <div class="trans-list" id="transList">
+                <div style="text-align:center; color:#aa8866;">📢 Tarjimon taxlachi ishga tayyor...</div>
+            </div>
+        </div>
+        <footer>
+            🦜 "Harflarni yutib yuborsa ham, tarjima qilishga urinadi" — Hech qanday haqiqiy lug‘at ishlatilmaydi, faqat KULGI!
+        </footer>
+    </div>
+</div>
+
+<script>
+    // ===================================================
+    // TIL RO'YXATI: eng oson (1) dan eng qiyin (5) gacha
+    // Har bir til uchun "soxta tarjima qilish" funksiyasi
+    // ===================================================
+    const languages = [
+        { name: "🇬🇧 INGLIZ (oson)",     emoji: "🇬🇧", level: 1, translate: (word) => soxtaIngliz(word) },
+        { name: "🇹🇷 TURK (oson)",       emoji: "🇹🇷", level: 2, translate: (word) => soxtaTurk(word) },
+        { name: "🇰🇷 KOREYS (o‘rta)",    emoji: "🇰🇷", level: 3, translate: (word) => soxtaKoreys(word) },
+        { name: "🇯🇵 YAPON (qiyin)",     emoji: "🇯🇵", level: 4, translate: (word) => soxtaYapon(word) },
+        { name: "🇮🇳 SANSKRIT (eng qiyin)", emoji: "🕉️", level: 5, translate: (word) => soxtaSanskrit(word) }
+    ];
+
+    // ---------- SOXTA TARJIMA QILUVCHILAR (KULGI) ----------
+    function soxtaIngliz(uzWord) {
+        let lower = uzWord.toLowerCase();
+        // har qanday so'zni bema'ni inglizchaga aylantir
+        if (lower === "salom") return "Hello dear friend!";
+        if (lower === "non") return "Bread ~ yummy bread";
+        if (lower === "sevgi") return "Love is like a potato";
+        if (lower === "kompyuter") return "Computer go brrr";
+        if (lower === "dastur") return "Software? More like soft-please!";
+        if (lower === "qalampir") return "Spicy pepper boom!";
+        if (lower === "anyonghaseyo") return "Oh! You said Korean hello back!";
+        return `Inglizcha: ${uzWord} -> "${uzWord}ish monkey style"`;
+    }
+
+    function soxtaTurk(uzWord) {
+        let lower = uzWord.toLowerCase();
+        if (lower === "salom") return "Merhaba arkadaş!";
+        if (lower === "non") return "Ekmek, ekmek!";
+        if (lower === "sevgi") return "Aşk, kuş gibi uçar";
+        if (lower === "kompyuter") return "Bilgisayar kafa patlatır";
+        if (lower === "dastur") return "Program, yazılım falan";
+        if (lower === "qalampir") return "Acı biber, ay canım!";
+        return `Turkiy tarjima: ${uzWord} -> ${uzWord} + "cik" `;
+    }
+
+    function soxtaKoreys(uzWord) {
+        let rand = ["annyonghaseyo?", "kimchi", "saranghae", "kamsahamnida", "oppa gangnam style"];
+        if (uzWord.toLowerCase() === "salom") return "안녕하세요! (Annyeonghaseyo!)";
+        if (uzWord.toLowerCase() === "sevgi") return "사랑해 (Saranghae) 💖";
+        if (uzWord.toLowerCase() === "non") return "빵 (Ppang) + kimchi";
+        return `🇰🇷 koreyscha: ${uzWord} -> ${rand[Math.floor(Math.random() * rand.length)]} + ${uzWord}님 `;
+    }
+
+    function soxtaYapon(uzWord) {
+        let lower = uzWord.toLowerCase();
+        if (lower === "salom") return "こんにちは (Konnichiwa) 🗾";
+        if (lower === "sevgi") return "愛 (Ai) - samurai love";
+        if (lower === "non") return "パン (Pan) desu!";
+        if (lower === "kompyuter") return "コンピュータ (Konpyūta) kawaii";
+        return `Yaponcha: ${uzWord} -> ${uzWord} + "no desu yoroshiku"`;
+    }
+
+    function soxtaSanskrit(uzWord) {
+        // eng qiyin, sirli va kulgili
+        let silly = ["ॐ नमः शिवाय", "सत्यमेव जयते", "कर्मण्येवाधिकारस्ते", "वसुधैव कुटुम्बकम्", "तत् त्वम् असि"];
+        let randomMantra = silly[Math.floor(Math.random() * silly.length)];
+        return `🕉️ संस्कृतम्: "${uzWord}" का अर्थ -> ${randomMantra} (ma'nosi: ${uzWord} sizning ruhiy yo'lingiz)`;
+    }
+
+    // ASOSIY TARJIMA QILUVCHI
+    function translateWordToAll(word) {
+        if (word.trim() === "") return null;
+        const results = [];
+        for (let lang of languages) {
+            let translated = lang.translate(word);
+            results.push({
+                langName: lang.name,
+                emoji: lang.emoji,
+                level: lang.level,
+                translation: translated,
+                note: `⭐ Tarjimon taxlachi: "${word}" so‘zini ${lang.name} tiliga o‘girdi (lekin hech kim bilmaydi to‘g‘rimi)`
+            });
+        }
+        return results;
+    }
+
+    function renderTranslations(word, translations) {
+        // original so'zni ko'rsat
+        const originalDiv = document.getElementById("originalWord");
+        originalDiv.innerHTML = `📝 Sizning so‘zingiz:  <span style="background:#ffd966; padding:5px 12px; border-radius:60px;">“${word}”</span>`;
+
+        const container = document.getElementById("transList");
+        container.innerHTML = "";
+
+        if (!translations || translations.length === 0) {
+            container.innerHTML = "<div style='padding:20px;text-align:center'>❌ Hech narsa topilmadi, qayta urinib ko‘ring</div>";
+            return;
+        }
+
+        for (let t of translations) {
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "trans-item";
+            // rang chegarasi level bo'yicha
+            let borderColors = ["#2ecc71", "#f1c40f", "#e67e22", "#e84393", "#8e44ad"];
+            itemDiv.style.borderLeftColor = borderColors[t.level - 1];
+
+            const langSpan = document.createElement("div");
+            langSpan.className = "lang";
+            langSpan.innerHTML = `${t.emoji} ${t.langName}  (${t.level}/5 qiyinlik)`;
+
+            const transSpan = document.createElement("div");
+            transSpan.className = "trans-text";
+            transSpan.innerText = t.translation;
+
+            const noteSpan = document.createElement("div");
+            noteSpan.className = "trans-note";
+            noteSpan.innerText = t.note;
+
+            itemDiv.appendChild(langSpan);
+            itemDiv.appendChild(transSpan);
+            itemDiv.appendChild(noteSpan);
+            container.appendChild(itemDiv);
+        }
+
+        // qo'shimcha kulgili eslatma
+        const funnyFooterNote = document.createElement("div");
+        funnyFooterNote.style.marginTop = "20px";
+        funnyFooterNote.style.fontSize = "0.75rem";
+        funnyFooterNote.style.textAlign = "center";
+        funnyFooterNote.style.background = "#fff0cc";
+        funnyFooterNote.style.padding = "8px";
+        funnyFooterNote.style.borderRadius = "30px";
+        funnyFooterNote.innerHTML = "🤣 Tarjimon taxlachi tilni bilmaydi, lekin jasur! Eng osonidan eng qiyinigacha hammasini tarjima qildi.";
+        container.appendChild(funnyFooterNote);
+    }
+
+    function handleTranslate() {
+        let inputField = document.getElementById("wordInput");
+        let rawWord = inputField.value.trim();
+        if (rawWord === "") {
+            alert("✍️ Hech bo‘lmasa bitta so‘z yoz! Masalan: salom, non, sevgi, kompyuter");
+            return;
+        }
+        const translatedList = translateWordToAll(rawWord);
+        renderTranslations(rawWord, translatedList);
+    }
+
+    // Tasodifiy so'zlar (eng oddiydan eng g'alatigacha)
+    const randomWords = [
+        "salom", "non", "suv", "sevgi", "do'st", "quyosh", "oy", "yulduz", "kompyuter", 
+        "dastur", "internet", "sayt", "bug", "tuz", "qalampir", "piyoz", "kartoshka", 
+        "anyonghaseyo", "konnichiwa", "merhaba", "aloha", "shalola", "samolyot", "qoshiq",
+        "baliqchi", "tarvuz", "anjir", "g'ijjak", "qo'ng'iroq", "sayohat", "yaxshilik"
+    ];
+
+    function setRandomWord() {
+        const randomWord = randomWords[Math.floor(Math.random() * randomWords.length)];
+        document.getElementById("wordInput").value = randomWord;
+        handleTranslate();  // avtomatik tarjima qil
+    }
+
+    // Event listeners
+    document.getElementById("translateBtn").addEventListener("click", handleTranslate);
+    document.getElementById("randomBtn").addEventListener("click", setRandomWord);
+    document.getElementById("wordInput").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleTranslate();
+        }
+    });
+
+    // dastlabki chiroyli misol
+    window.addEventListener("load", () => {
+        document.getElementById("wordInput").value = "salom";
+        handleTranslate();
+    });
+</script>
+</body>
+</html>
